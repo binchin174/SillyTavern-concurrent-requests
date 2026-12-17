@@ -1,0 +1,11 @@
+{
+    "display_name": "併發請求",
+    "loading_order": 1,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "",
+    "version": "0.6.0",
+    "homePage": ""
+}

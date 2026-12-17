@@ -1,0 +1,96 @@
+#cr_panel small { opacity: 0.75; }
+.cr_source, .cr_field, .cr_item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cr_source label, .cr_item span { min-width: 0; overflow-wrap: anywhere; }
+#cr_panel .cr_number { width: 8em; flex: none; margin: 0; }
+#cr_panel .menu_button { align-self: flex-start; width: max-content; white-space: nowrap; }
+#cr_panel .menu_button[hidden] { display: none; }
+#cr_panel .menu_button:disabled { opacity: 0.4; cursor: default; }
+#cr_log { margin: 0; padding: 0; list-style: none; max-height: 12em; overflow-y: auto; font-size: 0.9em; }
+#cr_log li { padding-block: 2px; overflow-wrap: anywhere; }
+
+#cr_badge {
+    position: fixed;
+    right: calc(8px + env(safe-area-inset-right, 0px));
+    /* 用 top 不用 bottom：酒館手機版對 <html> 套 transform，以 bottom 定位會跑到畫面外 */
+    top: calc(var(--topBarBlockSize, 40px) + 8px + env(safe-area-inset-top, 0px));
+    z-index: 4000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    max-width: calc(100vw - 16px);
+    color: var(--SmartThemeBodyColor);
+}
+#cr_badge[hidden], #cr_badge_popup[hidden] { display: none; }
+#cr_badge .menu_button { margin: 0; width: auto; white-space: nowrap; }
+#cr_badge_head { display: flex; gap: 6px; }
+#cr_badge_toggle, #cr_stop_all, #cr_badge_popup {
+    background-color: var(--SmartThemeBlurTintColor);
+    border: 1px solid var(--SmartThemeBorderColor);
+    backdrop-filter: blur(var(--SmartThemeBlurStrength));
+}
+#cr_badge_popup {
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: min(22em, calc(100vw - 16px));
+    box-sizing: border-box;
+    max-height: 40vh;
+    overflow-y: auto;
+}
+#cr_badge_list { display: flex; flex-direction: column; gap: 6px; }
+
+/* ---- 0.3：收合區塊、來源分組、檢視器、日誌 ---- */
+#cr_panel details.cr_section, #cr_panel details.cr_group { margin-block: 8px; }
+#cr_panel details > summary { cursor: pointer; font-weight: bold; padding-block: 2px; }
+#cr_panel .cr_section_body { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+#cr_panel details.cr_group > summary { font-weight: normal; opacity: 0.9; }
+.cr_source { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px 10px; padding-block: 4px; border-bottom: 1px solid var(--SmartThemeBorderColor); }
+#cr_panel textarea#cr_rules { font-family: monospace; font-size: 0.85em; width: 100%; box-sizing: border-box; }
+#cr_panel input#cr_rule_test, #cr_panel select#cr_log_filter { width: 100%; box-sizing: border-box; }
+#cr_log li { padding-block: 3px; }
+#cr_log details > summary { font-weight: normal; }
+.cr_log_body { padding: 4px 0 4px 1em; display: flex; flex-direction: column; gap: 2px; }
+.cr_log_content pre, #cr_content_text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.85em; margin: 4px 0; max-height: 40vh; overflow-y: auto; }
+#cr_content_view {
+    position: fixed; inset: 0; margin: auto; z-index: 5000;
+    width: min(46em, calc(100vw - 24px)); height: fit-content; max-height: calc(100vh - 24px); overflow: hidden;
+    display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 8px; box-sizing: border-box;
+    background-color: var(--SmartThemeBlurTintColor); border: 1px solid var(--SmartThemeBorderColor);
+    color: var(--SmartThemeBodyColor); backdrop-filter: blur(var(--SmartThemeBlurStrength));
+}
+#cr_content_view[hidden] { display: none; }
+#cr_content_view #cr_content_text { max-height: calc(100vh - 120px); }
+.cr_content_head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#cr_h2_help:not([hidden]) { display: flex; flex-direction: column; gap: 4px; }
+
+/* ---- 0.4.1：啟用併發的來源列加醒目標記；警告字樣 ---- */
+.cr_source.cr_on { border-left: 3px solid var(--SmartThemeQuoteColor, currentColor); padding-left: 6px; }
+#cr_limit_warn { color: var(--SmartThemeQuoteColor, inherit); opacity: 1; }
+
+/* ---- 0.4.2：拒絕詞警告 ---- */
+#cr_rules_warn { color: var(--SmartThemeQuoteColor, inherit); opacity: 1; white-space: pre-line; }
+#cr_rules_warn[hidden] { display: none; }
+
+/* ---- 0.5.0：來源列、統計、補發延遲、魔法棒開關 ---- */
+.cr_count { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+#cr_panel .cr_count_input { width: 4.5em; flex: none; margin: 0; }
+.cr_source_name { flex: 1 1 0; display: flex; align-items: center; gap: 6px; min-width: 0; }
+#cr_wand.cr_wand_off { opacity: 0.6; }
+
+/* ---- 0.6.0：標題右邊的小問號、記住展開狀態 ---- */
+#cr_panel .cr_help { cursor: pointer; margin-left: 6px; font-size: 0.9em; flex: none; }
+#cr_panel summary .cr_help, #cr_panel .cr_field_name .cr_help { vertical-align: baseline; }
+#cr_panel .cr_help:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; border-radius: 50%; }
+#cr_panel .cr_check_row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+#cr_panel .cr_check_row label.checkbox_label { margin: 0; }
+#cr_panel .cr_field_name { min-width: 0; overflow-wrap: anywhere; }
+.cr_help_popup { text-align: left; }
+.cr_help_popup h3 { margin-top: 0; }
+.cr_help_popup p { margin: 0.5em 0; overflow-wrap: anywhere; }
+
+/* 每個來源只占一行：名稱（吃剩下的空間、過長就換行）｜同時發 N 個｜查看發送內容 */
+#cr_panel .cr_source .cr_count { flex: none; }
+#cr_panel .cr_source .cr_peek { flex: none; margin: 0; white-space: nowrap; font-size: 0.9em; }
